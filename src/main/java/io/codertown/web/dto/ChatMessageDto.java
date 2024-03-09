@@ -6,9 +6,6 @@ import java.time.LocalDateTime;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
 public class ChatMessageDto {
 
     private UserDto sender;

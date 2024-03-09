@@ -5,10 +5,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 @Builder
-@ToString
 public class NotificationDto {
     private Long notificationNo; //NOTIFICATION PK번호
     private String replyCondition; //NOTIFICATION구분값

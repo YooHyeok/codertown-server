@@ -7,9 +7,6 @@ import java.util.List;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
 public class ChatRoomDto {
     private String chatRoomNo;
     private String lastChatMessage;

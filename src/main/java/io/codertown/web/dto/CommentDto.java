@@ -1,10 +1,8 @@
 package io.codertown.web.dto;
 
 import io.codertown.web.entity.coggle.Comment;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -13,8 +11,6 @@ import java.util.stream.Collectors;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class CommentDto {
 
     private Long coggleNo;

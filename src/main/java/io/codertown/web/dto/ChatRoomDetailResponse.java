@@ -6,9 +6,6 @@ import java.util.List;
 
 @Data
 @Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
 public class ChatRoomDetailResponse {
     private List<ChatMessageDto> chatMessageDtoList;
     private ProjectDto project;
