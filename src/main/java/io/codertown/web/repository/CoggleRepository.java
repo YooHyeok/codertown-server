@@ -15,6 +15,7 @@ public interface CoggleRepository extends JpaRepository<Coggle, Long> {
      * condition으로 작성자, 제목을 임시로 설정해둠. (추후 변경 가능)
      * null에 대한 조건은 기본적으로 동등비교가 아닌 is 키워드를 사용하게 된다.
      * 파라미터가 null이 넘어오면 is null로 조건이 부여되기 때문에 아무것도 조회되지 않는다.
+     *
      * @param category
      * @param keyword
      * @param loginId
@@ -22,11 +23,12 @@ public interface CoggleRepository extends JpaRepository<Coggle, Long> {
      * @return
      */
     @EntityGraph(attributePaths = "writer")
-    @Query(
-            "SELECT c FROM Coggle c WHERE (:category IS NULL OR c.category = :category) " +
-            "AND (:keyword IS NULL OR (c.writer.nickname LIKE %:keyword% OR c.title LIKE %:keyword% OR c.content LIKE %:keyword%)) " +
-            "AND (c.status = false) " +
-            "AND (:url IS NOT 'myPost' OR (:loginId IS NULL OR c.writer.email = :loginId))" // url이 myPost가 아니면 true (break) & loginId가 null이면 true(break)
-    )
+    @Query("""
+        SELECT c FROM Coggle c 
+        WHERE (:category IS NULL OR c.category = :category) 
+        AND (:keyword IS NULL OR (c.writer.nickname LIKE %:keyword% OR c.title LIKE %:keyword% OR c.content LIKE %:keyword%)) 
+        AND (c.status = false) 
+        AND (:url <> 'myPost' OR (:loginId IS NULL OR c.writer.email = :loginId))
+    """)
     Page<Coggle> findByCategoryAndUser(@Param("category") Character category, @Param("keyword") String keyword, @Param("url") String url, @Param("loginId") String loginId, PageRequest pageRequest);
 }
