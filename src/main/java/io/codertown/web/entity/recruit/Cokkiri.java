@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 
@@ -15,6 +16,7 @@ import javax.persistence.*;
 @Getter
 @NoArgsConstructor
 @Entity
+@DynamicUpdate
 public class Cokkiri extends Recruit {
 
 //    private Integer objectWeek; //목표 기간(주)

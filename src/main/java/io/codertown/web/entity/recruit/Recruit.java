@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -21,6 +22,7 @@ import java.util.List;
 @SuperBuilder
 @Getter
 @ToString
+@DynamicUpdate
 public abstract class Recruit extends BaseTimeStampEntity {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -60,9 +62,9 @@ public abstract class Recruit extends BaseTimeStampEntity {
         this.content = Content;
     }
 
-    public void incrementViews() {
-        this.views ++;
-    }
+/*    public void incrementViews() {
+        this.views = this.views+1;
+    }*/
 
     /**
      * Recruit 삭제 변경감지 메소드 <br/>

@@ -2,6 +2,7 @@ package io.codertown.web.entity.coggle;
 
 import io.codertown.web.entity.user.User;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -15,6 +16,7 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @EntityListeners(AuditingEntityListener.class)
 @Entity
+@DynamicUpdate
 public class Notification {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "NOTIFICATION_NO")

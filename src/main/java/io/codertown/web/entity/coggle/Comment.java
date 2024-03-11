@@ -6,6 +6,7 @@ import io.codertown.web.payload.request.CommentUpdateRequset;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.hibernate.annotations.ColumnDefault;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -17,6 +18,7 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Entity
+@DynamicUpdate
 public class Comment extends BaseTimeStampEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

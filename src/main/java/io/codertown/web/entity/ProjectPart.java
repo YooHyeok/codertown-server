@@ -2,6 +2,7 @@ package io.codertown.web.entity;
 
 import io.codertown.web.entity.project.Project;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = "project")
+@DynamicUpdate
 public class ProjectPart {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

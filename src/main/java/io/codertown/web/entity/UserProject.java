@@ -5,6 +5,7 @@ import io.codertown.web.entity.project.PersonalStatusEnum;
 import io.codertown.web.entity.project.Project;
 import io.codertown.web.entity.user.User;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 
@@ -14,6 +15,7 @@ import javax.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = {"project", "projectPart"})
+@DynamicUpdate
 /**
  * 프로젝트에 참여 할 때 저장되는 엔터티이다!
  */

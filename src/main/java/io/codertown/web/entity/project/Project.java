@@ -6,6 +6,7 @@ import io.codertown.web.entity.chat.ChatRoom;
 import io.codertown.web.entity.recruit.Cokkiri;
 import io.codertown.web.payload.request.CokkiriSaveRequest;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -17,6 +18,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
+@DynamicUpdate
 @ToString(exclude = "cokkiri")
 public class Project {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
