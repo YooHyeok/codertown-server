@@ -154,10 +154,10 @@ public class RecruitService {
     @Transactional(readOnly = false)
     public CokkiriDetailResponse cokkiriDetail(Long recruitNo, String loginId) throws RuntimeException {
         try {
+            recruitRepository.incrementViews(recruitNo); //조회수 증가
             Optional<Recruit> oRecruit = recruitRepository.findById(recruitNo);
             if (oRecruit.isPresent()) {
                 Cokkiri cokkiri = (Cokkiri)oRecruit.get();
-                cokkiri.incrementViews(); //조회수 증가
                 UserDto userDto = UserDto.userEntityToDto(cokkiri.getRecruitUser());
                 /* 로그인하지 않았다면 좋아요여부 false  */
                 boolean isBookmarked =  loginId.equals("null") ?  false : cokkiri.getBookMarkList()
@@ -396,6 +396,7 @@ public class RecruitService {
     @Transactional(readOnly = false)
     public RecruitDto mammothDetail(Long recruitNo, String loginId) {
         try{
+            recruitRepository.incrementViews(recruitNo); // 조회수 증가
             Optional<Recruit> oRecruit = recruitRepository.findById(recruitNo);
             if (oRecruit.isPresent()) {
                 Mammoth mammoth = (Mammoth) oRecruit.get();
@@ -405,7 +406,6 @@ public class RecruitService {
                 boolean isBookmarked =  loginId.equals("null") ?  false : mammoth.getBookMarkList()
                         .stream().anyMatch(bookMark ->  bookMark.getUser().getEmail().equals(loginId));
                 UserDto userDto = UserDto.userEntityToDto(mammoth.getRecruitUser());
-                mammoth.incrementViews();
                 // 코끼리 조회 정보
                 return RecruitDto.builder().build().mammothEntityToDto(mammoth, userDto, "mammoth", isBookmarked);
             }
