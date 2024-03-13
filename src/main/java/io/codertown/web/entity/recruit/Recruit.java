@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.hibernate.annotations.ColumnDefault;
-import org.hibernate.annotations.DynamicUpdate;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -22,7 +21,6 @@ import java.util.List;
 @SuperBuilder
 @Getter
 @ToString
-@DynamicUpdate
 public abstract class Recruit extends BaseTimeStampEntity {
 
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)

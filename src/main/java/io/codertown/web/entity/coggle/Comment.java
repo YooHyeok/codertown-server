@@ -18,7 +18,6 @@ import java.util.List;
 @AllArgsConstructor
 @Getter
 @Entity
-@DynamicUpdate
 public class Comment extends BaseTimeStampEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

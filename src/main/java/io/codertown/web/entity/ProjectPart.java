@@ -14,7 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = "project")
-@DynamicUpdate
 public class ProjectPart {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

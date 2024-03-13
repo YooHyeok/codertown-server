@@ -18,7 +18,6 @@ import javax.persistence.Entity;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@DynamicUpdate
 public class Mammoth extends Recruit {
 
 //    private String location; // 위치

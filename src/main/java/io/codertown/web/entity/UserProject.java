@@ -15,7 +15,6 @@ import javax.persistence.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString(exclude = {"project", "projectPart"})
-@DynamicUpdate
 /**
  * 프로젝트에 참여 할 때 저장되는 엔터티이다!
  */

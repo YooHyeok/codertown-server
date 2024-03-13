@@ -20,7 +20,6 @@ import java.util.List;
 @SuperBuilder
 @NoArgsConstructor
 @Getter
-@DynamicUpdate
 public class Coggle extends BaseTimeStampEntity {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "COGGLE_NO")

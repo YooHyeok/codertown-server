@@ -4,7 +4,6 @@ import io.codertown.web.entity.ProjectPart;
 import io.codertown.web.entity.project.Project;
 import io.codertown.web.entity.user.User;
 import lombok.*;
-import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
@@ -20,7 +19,6 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@DynamicUpdate
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @EntityListeners(AuditingEntityListener.class)
 public class ChatRoom {
