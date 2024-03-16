@@ -9,10 +9,7 @@ import io.codertown.web.entity.coggle.Notification;
 import io.codertown.web.entity.recruit.Recruit;
 import io.codertown.web.payload.request.SignUpRequest;
 import io.codertown.web.payload.request.UserUpdateRequest;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.lang.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -47,12 +44,16 @@ public class User extends BaseTimeStampEntity implements UserDetails {
     private String password;
     private Character gender;
 
-    @ElementCollection(fetch = FetchType.LAZY)
+    @ElementCollection(fetch = FetchType.EAGER)
+//    @ElementCollection(fetch = FetchType.LAZY)
     @Builder.Default
     private List<String> roles = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     private UserStatusEnum status; // 회원 상태(using, cancel ,freeze) - 사용중 탈퇴 정지
+
+    @Enumerated(EnumType.STRING)
+    private SocialEnum social;
 
     @OneToMany(mappedBy = "projectUser")
     private List<UserProject> projectUsers = new ArrayList<>();
