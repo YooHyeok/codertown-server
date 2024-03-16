@@ -1,5 +1,6 @@
 package io.codertown.web.repository;
 
+import io.codertown.web.entity.user.SocialEnum;
 import io.codertown.web.entity.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,5 +27,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
      * @return
      */
     UserDetails findByEmail(String email);
+    UserDetails findByEmailAndSocial(String email, SocialEnum social);
 
 }

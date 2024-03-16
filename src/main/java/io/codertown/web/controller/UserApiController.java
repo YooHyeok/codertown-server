@@ -18,14 +18,22 @@ import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
+import org.springframework.http.converter.FormHttpMessageConverter;
+import org.springframework.http.converter.HttpMessageConverter;
+import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.client.RestTemplate;
 
 import javax.mail.internet.MimeMessage;
+import javax.servlet.http.HttpSession;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -43,6 +51,7 @@ import java.util.Random;
 public class UserApiController {
     private final UserService userService;
     private final JavaMailSender javaMailSender;
+    private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
 
     /**
      * Eamil 중복 확인 API
@@ -443,6 +452,63 @@ public class UserApiController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @GetMapping("/kakaoLogout")
+    public void  kakaoLogout(HttpSession session) {
+//        http://localhost/oauth2/authorization/kakao
+
+        String kakaoAccessToken = (String) session.getAttribute("kakao_access_token");
+        System.out.println("kakaoAccessToken = " + kakaoAccessToken);
+        // AccessToken을 사용하여 로그아웃 로직을 구현합니다.
+        //로그아웃!
+        List<HttpMessageConverter<?>> converters = new ArrayList<HttpMessageConverter<?>>();
+        converters.add(new FormHttpMessageConverter());
+        converters.add(new StringHttpMessageConverter());
+        RestTemplate restTemplate = new RestTemplate();
+        restTemplate.setMessageConverters(converters);
+
+        //header 세팅
+        HttpHeaders headers = new HttpHeaders();
+        headers.add("Content-type", "application/x-www-form-urlencoded;charset=utf-8");
+        headers.add("Authorization", "Bearer "+ kakaoAccessToken);
+
+        //parameter 세팅
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<String, String>();
+        map.add("target_id_type", "user_id");
+        map.add("target_id", "1033448");
+
+        HttpEntity<MultiValueMap<String, String>> request2 = new HttpEntity<>(map, headers);
+        String json = restTemplate.postForObject("https://kapi.kakao.com/v1/user/unlink", request2, String.class);
+        System.out.println("json = " + json);
+
+    }
+
+    @GetMapping("/social-signup-redirect")
+    public ResponseEntity<String> socialSignUpRedirect(String message, String email, String provider) {
+        // OAuth2.0 로그인 인증 성공 시 호출
+        // 팝업 창을 닫고 성공 메시지 반환
+        String script =
+            """
+            <script>
+                window.opener.postMessage({message: '%s', email: '%s', provider: '%s'}, '*'); 
+                window.close();
+            </script>
+            """.formatted(message, email, provider);
+        return ResponseEntity.ok().body(script);
+    }
+    @GetMapping("/social-signin-redirect")
+    public ResponseEntity<String> socialSignInRedirect(String message, String email, String accessToken, String refreshToken) {
+        System.out.println("socialSignIn!!!");
+        // 팝업 창을 닫고 성공 메시지 반환
+        String script =
+                """
+                <script>
+                    window.opener.postMessage({message: '%s', email: '%s', accessToken: '%s', refreshToken: '%s'}, '*'); 
+                    window.close();
+                </script>
+                """.formatted(message, email, accessToken, refreshToken);
+        return ResponseEntity.ok().body(script);
     }
 }
 
