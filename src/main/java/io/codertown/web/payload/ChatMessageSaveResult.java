@@ -15,6 +15,7 @@ import java.time.LocalDateTime;
 public class ChatMessageSaveResult {
 
     UserDto sender;
+    String receiverId;
     String message;
     LocalDateTime chatSendDate;
 }

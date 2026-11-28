@@ -39,7 +39,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
      */
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {
-        registry.enableSimpleBroker("/sub", "/confirm", "/connected"); //송신
+        registry.enableSimpleBroker("/sub", "/confirm", "/connected", "/new-message-total-count", "/chat-room-list-search"); //송신
         registry.setApplicationDestinationPrefixes("/pub"); //수신
     }
 

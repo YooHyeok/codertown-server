@@ -33,13 +33,13 @@ public class ChatMessageService {
         ChatRoom findChatRoom = chatRoomSRepository.findById(request.getRoomId()).orElseThrow();
         User sender = (User) userRepository.findByEmail(request.getSenderId());
 
+        /* 채팅방회원 중 상대방 (메시지 받는 사람) */
+        ChatRoomUser friendChatRoomUser = findChatRoom.getChatRoomUserList()
+                .stream().filter(chatRoomUser -> !chatRoomUser.getChatRoomUser().getEmail().equals(request.getSenderId()))
+                .findAny().orElseThrow();
 
         if(!request.getIsConnectedFriend()) {
             /* 채팅방회원에서 상대방의 신규 메시지 카운트 증가 */
-
-            ChatRoomUser friendChatRoomUser = findChatRoom.getChatRoomUserList()
-                    .stream().filter(chatRoomUser -> !chatRoomUser.getChatRoomUser().getEmail().equals(request.getSenderId()))
-                    .findAny().orElseThrow();
             friendChatRoomUser.incrementNewMsgCount();
 
             /* 상대방의 신규 메시지 토탈 카운트 증가 */
@@ -65,6 +65,7 @@ public class ChatMessageService {
                 .sender(findSenderDto)
                 .message(chatMessage.getMessage())
                 .chatSendDate(chatMessage.getChatSendDate())
+                .receiverId(friendChatRoomUser.getChatRoomUser().getEmail())
                 .build();
     }
 
