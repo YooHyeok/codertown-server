@@ -66,6 +66,7 @@ public class ChatMessageService {
                 .message(chatMessage.getMessage())
                 .chatSendDate(chatMessage.getChatSendDate())
                 .receiverId(friendChatRoomUser.getChatRoomUser().getEmail())
+                .isReaded(chatMessage.getIsReaded())
                 .build();
     }
 

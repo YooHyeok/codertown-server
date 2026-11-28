@@ -18,4 +18,5 @@ public class ChatMessageSaveResult {
     String receiverId;
     String message;
     LocalDateTime chatSendDate;
+    Boolean isReaded;
 }
