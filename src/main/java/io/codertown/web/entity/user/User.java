@@ -138,6 +138,7 @@ public class User extends BaseTimeStampEntity implements UserDetails {
     /* === DTO Entity 변환 === */
     public static User userDtoToEntity(SignUpRequest request) throws IOException {
         String role = request.getRole() == null ? "ROLE_USER" : request.getRole(); //null이면 USER정보, 아니면 그외 권한
+        SocialEnum social = request.getSocial() == null ? SocialEnum.GENERAL : SocialEnum.valueOf(request.getSocial().toUpperCase()); //null이면 일반 회원가입
         return User.builder()
                 .email(request.getEmail())
                 .nickname(request.getNickname())
@@ -146,6 +147,7 @@ public class User extends BaseTimeStampEntity implements UserDetails {
                 .gender(request.getGender())
                 .roles(Collections.singletonList(role))
                 .status(UserStatusEnum.USING)
+                .social(social)
                 .newMsgTotalCount(0L)
                 .newNotifyCount(0L)
                 .build();

@@ -25,6 +25,7 @@ public class SignUpRequest {
     private String profileUrl;
     private Character gender;
     private String role;
+    private String social; // 소셜 회원가입 제공자 (kakao, google, naver) - 일반 회원가입은 null
 
     public void setNickname(String email) {
         this.nickname = email; //중복이 아니면 그대로 저장

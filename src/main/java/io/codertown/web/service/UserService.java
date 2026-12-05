@@ -112,6 +112,45 @@ public class UserService extends CommonLoggerComponent implements UserDetailsSer
     }
 
     /**
+     * 소셜 회원 가입 <br/>
+     * 소셜 인증된 이메일과 입력받은 닉네임으로 가입 후 바로 로그인 토큰을 발급한다.
+     * @param request Client 요청 DTO 객체
+     * <pre>
+     *       email : 소셜 인증된 이메일 <br/>
+     *    nickname : 닉네임 <br/>
+     *  profileUrl : 프로필 이미지 <br/>
+     *      social : 소셜 제공자
+     * </pre>
+     * @return SignInResponse - [로그인정보/성공여부]
+     */
+    @Transactional(readOnly = false)
+    public SignInResponse socialSignUp(SignUpRequest request) {
+        SignStatus statusResponse = SignStatus.builder().build();
+        SignInResult signInInfo = SignInResult.builder().build();
+        try {
+            if (existsByEmail(request.getEmail()) || existsByNickname(request.getNickname())) { //이메일 혹은 닉네임이 중복이면 Exception 후 catch이동
+                throw new RuntimeException("email or nickname already exists");
+            }
+            User user = userRepository.save(User.userDtoToEntity(request));
+            signInInfo = SignInResult
+                    .builder()
+                    .createToken(jwtTokenProvider.createToken(user.getEmail(), user.getRoles()))
+                    .refreshToken(jwtTokenProvider.refreshToken(user.getEmail(), user.getRoles()))
+                    .email(user.getEmail())
+                    .nickname(user.getNickname())
+                    .build();
+            statusResponse.setSuccessResult(statusResponse);
+        } catch (Exception e) {
+            e.printStackTrace();
+            statusResponse.setFailResult(statusResponse);
+        }
+        return SignInResponse.builder()
+                .signInResult(signInInfo)
+                .signStatus(statusResponse)
+                .build();
+    }
+
+    /**
      * 회원 비활성화 (자진탈퇴, 관리자에 의한 정지)
      * @param request Client 요청 DTO 객체
      * <pre>

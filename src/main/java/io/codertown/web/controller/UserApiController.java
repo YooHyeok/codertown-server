@@ -212,6 +212,40 @@ public class UserApiController {
     }
 
     /**
+     * 소셜 회원 가입 API <br/>
+     * 이메일과 소셜 제공자는 소셜 인증 성공시 세션에 저장한 값을 사용한다. (Client에서 보낸 이메일은 사용하지 않는다)
+     * @param request Client 파라미터
+     * <pre>
+     *    nickname : 닉네임 <br/>
+     *  profileUrl : 프로필 이미지
+     * </pre>
+     * @return SignInResponse - [로그인정보/성공여부]
+     */
+    @ApiOperation(value="소셜 회원가입 API", notes="소셜 인증 후 닉네임을 입력받아 회원가입 및 로그인")
+    @ApiResponse(description = "소셜 회원가입 성공 결과",responseCode = "200")
+    @PostMapping(path = "/social-sign-up", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<SignInResponse> socialSignUp(@ModelAttribute SignUpRequest request, HttpSession session) {
+        try {
+            String email = (String) session.getAttribute("social_signup_email");
+            String provider = (String) session.getAttribute("social_signup_provider");
+            if (email == null) { // 소셜 인증을 거치지 않은 요청
+                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+            }
+            request.setEmail(email);
+            request.setSocial(provider);
+            SignInResponse signInResponse = userService.socialSignUp(request);
+            if (signInResponse.getSignStatus().isSuccess()) { // 가입 완료시 세션의 인증정보 삭제
+                session.removeAttribute("social_signup_email");
+                session.removeAttribute("social_signup_provider");
+            }
+            return ResponseEntity.ok(signInResponse);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    /**
      * 마이페이지 회원상태 수정 API
      * @param request UserDisabledRequest
      * <pre>

@@ -81,6 +81,9 @@ public class MyAuthenticationSuccessHandler extends SimpleUrlAuthenticationSucce
             getRedirectStrategy().sendRedirect(request, response, targetUrl);
         } else {
             /* 가입된 계정이 없을 경우 */
+            // 소셜 회원가입 요청시 인증된 이메일인지 확인하기 위해 세션에 저장한다.
+            session.setAttribute("social_signup_email", email);
+            session.setAttribute("social_signup_provider", provider);
             String targetUrl = UriComponentsBuilder.fromUriString("/social-signup-redirect")
                     .queryParam("message", "OAuth2.0 signup")
                     .queryParam("email", email)
