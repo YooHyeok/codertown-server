@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -61,11 +62,20 @@ public class ChatMessageController {
         simpMessagingTemplate.convertAndSend(CHAT_ROOM_LIST_SEARCH_URL + result.getReceiverId(), request.getRoomId());
     }
 
+    /**
+     * 채팅 메시지 목록 조회 API <br/>
+     * 최신 메시지부터 size개씩 조회한다. (page 1 = 가장 최근 메시지)
+     * @param roomNo
+     * @param page
+     * @param size
+     * @return 오래된 메시지 → 최신 메시지 순서의 목록
+     */
     @PostMapping("/chat-message-list")
-    public ResponseEntity<List<ChatMessageDto>> messageList(String roomNo) {
+    public ResponseEntity<List<ChatMessageDto>> messageList(String roomNo,
+                                                            @RequestParam(required = false) Integer page,
+                                                            @RequestParam(required = false, defaultValue = "20") Integer size) {
         try {
-            List<ChatMessageDto> chatMessageList = chatMessageService.findChatMessageList(roomNo);
-
+            List<ChatMessageDto> chatMessageList = chatMessageService.findChatMessageList(roomNo, page, size);
             return ResponseEntity.ok(chatMessageList);
         } catch (Exception e) {
             e.printStackTrace();

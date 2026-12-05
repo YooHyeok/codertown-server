@@ -1,5 +1,6 @@
 package io.codertown.web.service;
 
+import io.codertown.support.PageInfo;
 import io.codertown.web.dto.ChatMessageDto;
 import io.codertown.web.dto.UserDto;
 import io.codertown.web.entity.chat.ChatMessage;
@@ -12,10 +13,12 @@ import io.codertown.web.repository.ChatMessageRepository;
 import io.codertown.web.repository.ChatRoomRepository;
 import io.codertown.web.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -70,10 +73,21 @@ public class ChatMessageService {
                 .build();
     }
 
-    public List<ChatMessageDto> findChatMessageList(String roomId) {
+    /**
+     * 채팅 메시지 목록 조회 <br/>
+     * 최신 메시지부터 페이징 조회 후, 화면 출력 순서(오래된 메시지 → 최신 메시지)로 뒤집어 반환한다.
+     * @param roomId
+     * @param page
+     * @param size
+     * @return
+     */
+    public List<ChatMessageDto> findChatMessageList(String roomId, Integer page, Integer size) {
 
         ChatRoom chatRoom = chatRoomSRepository.findById(roomId).orElseThrow();
-        List<ChatMessageDto> chatMessageDtoList = chatMessageRepository.findByChatRoom(chatRoom).stream().map(chatMessage ->
+        page = page == null ? 1 : page;
+        PageInfo pageInfo = PageInfo.builder().build().createPageRequest(page, size, "chatSendDate", "DESC");
+        Page<ChatMessage> chatMessagePage = chatMessageRepository.findByChatRoom(chatRoom, pageInfo.getPageRequest());
+        List<ChatMessageDto> chatMessageDtoList = chatMessagePage.getContent().stream().map(chatMessage ->
                 ChatMessageDto.builder()
                         .sender(UserDto.userEntityToDto(chatMessage.getSender()))
                         .message(chatMessage.getMessage())
@@ -81,6 +95,7 @@ public class ChatMessageService {
                         .isReaded(chatMessage.getIsReaded())
                         .build())
                 .collect(Collectors.toList());
+        Collections.reverse(chatMessageDtoList); // 최신순 → 오래된순
 
         return chatMessageDtoList;
     }
